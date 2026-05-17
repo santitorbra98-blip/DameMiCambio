@@ -1,0 +1,20 @@
+window.PLAYER_PHOTO_MAP = [
+    { title: 'Fern', path: 'assets/avatars/Fern.jpg' },
+    { title: 'Frieren', path: 'assets/avatars/Frieren.jpg' },
+    { title: 'Law', path: 'assets/avatars/Law.jpg' },
+    { title: 'Luffy', path: 'assets/avatars/Luffy.jpg' },
+    { title: 'Megumi', path: 'assets/avatars/Megumi.png' },
+    { title: 'Nami', path: 'assets/avatars/Nami.jpg' },
+    { title: 'Nana', path: 'assets/avatars/Nana.jpg' },
+    { title: 'Nobara', path: 'assets/avatars/Nobara.jpg' },
+    { title: 'Noelle', path: 'assets/avatars/Noelle.jpg' },
+    { title: 'Ren', path: 'assets/avatars/Ren.jpg' },
+    { title: 'Sanji', path: 'assets/avatars/Sanji.jpg' },
+    { title: 'Tamuki', path: 'assets/avatars/Tamuki.jpg' },
+    { title: 'Yuki', path: 'assets/avatars/Yuki.jpg' },
+    { title: 'Yuno', path: 'assets/avatars/Yuno.jpg' },
+    { title: 'Zoro', path: 'assets/avatars/Zoro.jpg' },
+    { title: 'sakura', path: 'assets/avatars/sakura.jpg' },
+    { title: 'sasuke', path: 'assets/avatars/sasuke.jpg' },
+    { title: 'yuno', path: 'assets/avatars/yuno.jpg' }
+];

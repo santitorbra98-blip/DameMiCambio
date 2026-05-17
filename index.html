@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dame Mi Cambio - Juego de Bingo</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Pantalla de inicio -->
+        <div id="startScreen" class="screen">
+            <div class="start-container">
+                <div class="casino-badge">Mesa principal</div>
+                <h1 class="game-title">💰 Dame Mi Cambio 💰</h1>
+                <p class="game-subtitle">Ambiente de casino · calcula cambio, resiste al cliente molesto y suma aciertos.</p>
+
+                <div class="duration-selector">
+                    <label for="gameDuration">Duración de la partida</label>
+                    <select id="gameDuration" class="duration-select">
+                        <option value="1">1 minuto</option>
+                        <option value="2">2 minutos</option>
+                        <option value="3" selected>3 minutos</option>
+                        <option value="5">5 minutos</option>
+                        <option value="10">10 minutos</option>
+                    </select>
+                </div>
+
+                <div class="duration-selector">
+                    <label for="ticketPriceSetting">Precio del cartón</label>
+                    <select id="ticketPriceSetting" class="duration-select">
+                        <option value="random" selected>Aleatorio</option>
+                        <option value="1.5">1.50€</option>
+                        <option value="2">2.00€</option>
+                        <option value="3">3.00€</option>
+                    </select>
+                </div>
+
+                <div class="duration-selector">
+                    <label for="maxTicketsPerPlayer">Máximo de cartones por persona</label>
+                    <input
+                        type="number"
+                        id="maxTicketsPerPlayer"
+                        class="duration-select"
+                        value="5"
+                        min="1"
+                        step="1"
+                        placeholder="Ej: 12"
+                    >
+                </div>
+
+                <button id="startButton" class="btn btn-primary btn-large">Comenzar Partida</button>
+            </div>
+        </div>
+
+        <!-- Pantalla del juego -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="game-header">
+                <div class="header-left">
+                    <div class="game-info">
+                        <div class="info-box">
+                            <span class="label">Ronda:</span>
+                            <span id="roundNumber" class="value">1</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label">Aciertos:</span>
+                            <span id="correctCount" class="value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <h2>Juego en marcha</h2>
+                </div>
+
+                <div class="header-right">
+                    <div class="game-info">
+                        <div id="timerBox" class="info-box timer">
+                            <span class="label">Restante:</span>
+                            <span id="timer" class="value">3:00</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label">Total:</span>
+                            <span id="totalTime" class="value">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-container">
+                <!-- Mesa redonda con jugadores -->
+                <div class="table-area">
+                    <div class="round-table">
+                        <div id="playersContainer" class="players-container">
+                            <!-- Los jugadores se generarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel de acción -->
+                <div class="action-panel">
+                        <p class="play-hint">Selecciona dinero, escribe el cambio y pulsa "Enviar Respuesta".</p>
+
+                    <div class="current-transaction">
+                        <h3>Transacción Actual</h3>
+                        <div class="transaction-info">
+                            <div class="transaction-row ticket-count-row">
+                                <span class="label">Cartones solicitados:</span>
+                                <span id="ticketCountDisplay" class="money big-money">0 cartones</span>
+                            </div>
+                            <div class="transaction-row ticket-price-row">
+                                <span class="label">Precio por cartón:</span>
+                                <span id="ticketPriceDisplay" class="money big-money">0.00€</span>
+                            </div>
+                            <div class="transaction-row highlight">
+                                <span class="label">Dinero seleccionado:</span>
+                                <span id="moneyPaidDisplay" class="money big-money hidden-money-value">0.00€</span>
+                            </div>
+                        </div>
+
+                        <div class="money-selector">
+                            <h4>Dinero del jugador (haz click para pagar)</h4>
+                            <div id="moneyPool" class="money-pool"></div>
+                            <div class="money-selector-actions">
+                                <button id="undoMoneyButton" type="button" class="btn btn-warning">Deshacer último</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input para el cambio -->
+                    <div class="input-section input-section-main">
+                        <label for="changeInput">¿Cuál es el cambio correcto?</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="changeInput" 
+                                class="input-money" 
+                                placeholder="Ej: 2.50"
+                                pattern="[0-9]*,?[0-9]*"
+                            >
+                            <span class="input-suffix">€</span>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de validación -->
+                    <div id="validationMessage" class="validation-message hidden">
+                        <span id="validationText"></span>
+                    </div>
+
+                    <!-- Información adicional (cliente molesto) -->
+                    <div id="angryCustomerSection" class="angry-customer-section hidden">
+                        <div class="angry-customer-box">
+                            <h3>😡 ¡Cliente Molesto!</h3>
+                            <p>El cliente quiere saber detalles de la transacción:</p>
+
+                            <div class="angry-summary">
+                                <span class="label">Dinero disponible (descontando pago):</span>
+                                <span id="angryAvailableMoney" class="money big-money">0.00€</span>
+                            </div>
+                            
+                            <div class="angry-inputs">
+                                <div class="input-group">
+                                    <label for="initialMoneyInput">¿Cuánto dinero tenía inicialmente? (también vale el dinero restante)</label>
+                                    <div class="input-wrapper">
+                                        <input 
+                                            type="text" 
+                                            id="initialMoneyInput" 
+                                            class="input-money" 
+                                            placeholder="Ej: 50.00"
+                                        >
+                                        <span class="input-suffix">€</span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="moneyPaidInput">¿Cuánto pagó?</label>
+                                    <div class="input-wrapper">
+                                        <input 
+                                            type="text" 
+                                            id="moneyPaidInput" 
+                                            class="input-money" 
+                                            placeholder="Ej: 20.00"
+                                        >
+                                        <span class="input-suffix">€</span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="changeReceivedInput">¿Cuánto cambio recibió?</label>
+                                    <div class="input-wrapper">
+                                        <input 
+                                            type="text" 
+                                            id="changeReceivedInput" 
+                                            class="input-money" 
+                                            placeholder="Ej: 30.00"
+                                        >
+                                        <span class="input-suffix">€</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="button-group">
+                        <button id="submitButton" class="btn btn-success">Enviar Respuesta</button>
+                        <button id="skipButton" class="btn btn-warning">Saltar</button>
+                        <button id="quitButton" class="btn btn-danger">Abandonar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de game over -->
+        <div id="gameOverScreen" class="screen hidden">
+            <div class="game-over-container">
+                <div class="casino-badge">Caja cerrada</div>
+                <h1>🎮 Partida Finalizada</h1>
+                
+                <div class="stats-box">
+                    <div class="stat">
+                        <span class="stat-label">Rondas completadas:</span>
+                        <span id="finalRounds" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Respuestas correctas:</span>
+                        <span id="finalCorrect" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Tiempo total:</span>
+                        <span id="finalTime" class="stat-value">0:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Porcentaje de acierto:</span>
+                        <span id="finalPercentage" class="stat-value">0%</span>
+                    </div>
+                </div>
+
+                <div id="scoreMessage" class="score-message"></div>
+
+                <button id="restartButton" class="btn btn-primary btn-large">Nueva Partida</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/player-photo-map.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
